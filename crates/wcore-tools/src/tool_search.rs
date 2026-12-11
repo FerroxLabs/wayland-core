@@ -619,7 +619,7 @@ mod tests {
                 "wld_render_report",
                 "Render a report from a tool result, with schema and parameters",
             ),
-            deferred_def("tv_chart_set_symbol", "Change the chart symbol"),
+            deferred_def("chart_set_symbol", "Change the chart symbol"),
         ]
     }
 
@@ -1126,7 +1126,7 @@ mod tests {
         for name in [
             "wld_probe_secret",
             "aion_list_models",
-            "tv_chart_set_symbol",
+            "chart_set_symbol",
         ] {
             assert!(
                 result.content.contains(name),
@@ -1213,7 +1213,7 @@ mod tests {
             );
         }
         assert!(
-            !result.content.contains("tv_chart_set_symbol"),
+            !result.content.contains("chart_set_symbol"),
             "a hit must not list the rest of the catalogue; got: {}",
             result.content
         );

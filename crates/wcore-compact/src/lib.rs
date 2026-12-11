@@ -111,7 +111,7 @@ mod tests {
                 .map(|n| {
                     serde_json::json!({
                         "name": n,
-                        "description": format!("TradingView tool {n}"),
+                        "description": format!("Connector tool {n}"),
                         // Enum members and repeated property blocks are the
                         // shapes that fold LEGITIMATELY: short, uniformly
                         // indented, genuinely similar. A catalogue without
