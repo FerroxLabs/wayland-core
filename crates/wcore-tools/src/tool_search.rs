@@ -344,8 +344,8 @@ impl Tool for ToolSearchTool {
 
         // TOKENS, not one substring. `contains(&query_lower)` required the
         // ENTIRE query to appear verbatim in a single name or description, so
-        // any natural multi-word query could only ever miss: "tvcontrol
-        // TradingView chart" has to be present literally, and no tool
+        // any natural multi-word query could only ever miss: "connector
+        // chart" has to be present literally, and no tool
         // description will ever contain it. Measured in this repo's own live
         // runs: `tiny_ping` matched, `tiny_ping tool` returned "No deferred
         // tools matching" — same tool, one extra word.
@@ -619,7 +619,7 @@ mod tests {
                 "wld_render_report",
                 "Render a report from a tool result, with schema and parameters",
             ),
-            deferred_def("tv_chart_set_symbol", "Change the chart symbol"),
+            deferred_def("chart_set_symbol", "Change the chart symbol"),
         ]
     }
 
@@ -1058,7 +1058,7 @@ mod tests {
     /// only; skills and already-connected MCP tools are not in that index.
     ///
     /// Measured on a live Wayland Desktop session (2026-09-02): the engine
-    /// logged `Connected to 'com.ferroxlabs-tvcontrol': 112 tools` and copied
+    /// logged `Connected to a connector: 112 tools` and copied
     /// `skills/tide-morning-brief` into the workspace, yet
     /// `ToolSearch("tide-morning-brief")` answered "All 158 deferred tools in
     /// this session were compared ... none matched" and the model then told
@@ -1126,7 +1126,7 @@ mod tests {
         for name in [
             "wld_probe_secret",
             "aion_list_models",
-            "tv_chart_set_symbol",
+            "chart_set_symbol",
         ] {
             assert!(
                 result.content.contains(name),
@@ -1213,7 +1213,7 @@ mod tests {
             );
         }
         assert!(
-            !result.content.contains("tv_chart_set_symbol"),
+            !result.content.contains("chart_set_symbol"),
             "a hit must not list the rest of the catalogue; got: {}",
             result.content
         );
@@ -1453,7 +1453,7 @@ mod tests {
     /// words. It could not: the matcher asked whether the WHOLE query appeared
     /// verbatim as one substring, so "sub agents parallel" had to be present
     /// letter-for-letter in a single description. Real callers write queries
-    /// like "tvcontrol TradingView chart"; none of them could ever match.
+    /// like "connector chart"; none of them could ever match.
     ///
     /// MUTANT: restore `name_l.contains(&query_lower) ||
     /// desc_l.contains(&query_lower)` and this fails while every other test in

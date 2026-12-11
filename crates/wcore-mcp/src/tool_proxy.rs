@@ -219,7 +219,7 @@ impl Tool for McpToolProxy {
 ///
 /// Reported from the Wayland Desktop lane 2026-08-04: an MCP server connected
 /// with 101 tools while `ToolSearch` answered `No deferred tools matching
-/// "TradingView"` for a query that had 22 valid candidates. A single-word query
+/// "chart"` for a query that had 22 valid candidates. A single-word query
 /// rules out the substring-matching defect fixed alongside this, and points at
 /// exactly this: tools that never reached the snapshot.
 pub fn register_mcp_tools(
