@@ -35,7 +35,7 @@ silently returns, nothing is ever hydrated, and the model loops until the
 no-progress guard aborts. The agent honestly flagged as its unknown that it had
 never measured the real payload.
 
-**Measured against the live tvcontrol server (101 tools):**
+**Measured against the live connector (101 tools):**
 
 | ToolSearch query | matches | body bytes |
 |---|---|---|

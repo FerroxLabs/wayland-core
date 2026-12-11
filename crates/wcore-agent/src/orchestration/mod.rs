@@ -3466,7 +3466,7 @@ async fn execute_tool_calls_with_approval_budget_effects_inner(
             // parallel `ToolSearch` calls 4 ms apart, the first gated and
             // answered `Always`, which flipped `is_tool_name_auto_approved` for
             // the second. The second dispatched with nothing on the wire and
-            // the engine exited mid-turn, blocking the Smart Trader setup path.
+            // the engine exited mid-turn, blocking the connector setup path.
             //
             // This is `call_announced` and NOT a second `tool_request` on
             // purpose: `tool_request` renders an approve/deny card, so reusing
@@ -5194,7 +5194,7 @@ mod tests {
     /// with NO `tool_request` ever on the wire. The desktop host requires a
     /// request matching on both `call_id` and `msg_id` before any running
     /// frame, so it failed closed and the engine exited mid-turn - blocking
-    /// the entire Smart Trader setup path.
+    /// the entire connector setup path.
     ///
     /// Root cause: `tool_request` was emitted only inside the `needs_approval`
     /// branch, so force mode, an allow-listed tool, a command-scoped grant, a

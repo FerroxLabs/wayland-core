@@ -28,7 +28,7 @@ outcome.
 - `truncate_result` breaking the hydration JSON parse at 50 000 chars — the
   observed ToolSearch body is **283 bytes**.
 - Scale / provider tool cap / curation — a purpose-built **two-tool** server
-  failed identically to tvcontrol's 101, and curation early-returns below
+  failed identically to the connector's 101, and curation early-returns below
   `top_k=15`.
 
 **NOT verified:** Desktop's acceptance gate — fresh profile, one prompt, the MCP
